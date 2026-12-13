@@ -123,7 +123,7 @@
   ],
   "parameters": {
     "0:0": {
-      "description": "Selects the controller's operating strategy. The numeric mode codes are not yet mapped.",
+      "description": "User control mode (0x0367). The captured profile fixes the raw value at 3. Its meaning is unknown.",
       "confidence": "label_inferred",
       "family": ""
     },
@@ -148,7 +148,7 @@
       "family": ""
     },
     "0:5": {
-      "description": "Selects a power or performance mode. The device's numeric choices are not yet mapped.",
+      "description": "Power mode (0x036C). Auto, Standard and Powerful codes are unverified. Do not copy Modbus mode numbers.",
       "confidence": "label_inferred",
       "family": ""
     },
@@ -323,7 +323,7 @@
       "family": ""
     },
     "0:40": {
-      "description": "Update-period setting for energy/load control. Its timer scale is unverified.",
+      "description": "Possible load-control interval. The unit is unknown. Speed requests can change faster than this raw value suggests.",
       "confidence": "label_inferred",
       "family": ""
     },
@@ -388,7 +388,7 @@
       "family": ""
     },
     "1:5": {
-      "description": "System control update-period setting. The timer unit is unverified.",
+      "description": "System control cycle. The 0-4 range may encode choices. No time unit or code mapping is confirmed.",
       "confidence": "label_inferred",
       "family": ""
     },
@@ -408,7 +408,7 @@
       "family": ""
     },
     "1:9": {
-      "description": "Selects the controller's operating strategy. The numeric mode codes are not yet mapped.",
+      "description": "System control mode (0x03A0). Neither sensor selection nor speed reduction at target is confirmed.",
       "confidence": "label_inferred",
       "family": ""
     },
@@ -513,12 +513,12 @@
       "family": ""
     },
     "1:30": {
-      "description": "Manufacturer setting H.Eng Load D in system configuration. Its exact function has not yet been verified.",
+      "description": "Possible threshold for increasing heating output. Metadata matches Cool Ctrl Cpst, but the input signal, unit and decimal scale remain unknown.",
       "confidence": "unverified",
       "family": ""
     },
     "1:31": {
-      "description": "Manufacturer setting H.Eng Unload D in system configuration. Its exact function has not yet been verified.",
+      "description": "Possible threshold for reducing heating output. Metadata matches Cool Ctrl Cpst, but the input signal, unit and decimal scale remain unknown.",
       "confidence": "unverified",
       "family": ""
     },
@@ -798,12 +798,12 @@
       "family": ""
     },
     "2:39": {
-      "description": "Delay associated with SpeedDownDly. The timer unit and exact switching condition are unverified.",
+      "description": "Possible delay before reducing compressor speed. The trigger and time unit are unknown.",
       "confidence": "label_inferred",
       "family": ""
     },
     "2:40": {
-      "description": "Adjustment factor for the speed mode named RpsStrongAdjust. The scale and exact mode behaviour are unverified.",
+      "description": "Possible speed adjustment in Strong mode. The calculation and link to Power Mode codes are unknown.",
       "confidence": "label_inferred",
       "family": ""
     },

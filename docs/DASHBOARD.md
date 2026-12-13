@@ -23,7 +23,11 @@ running heat pump.*
   the known Alarm Sound Set choices.
 - A separate **Apply** action for each change. Typing, searching and opening
   the page do not send parameter writes.
-- Inline readback/recovery results and a complete-refresh button.
+- After Apply, the integration checks device readback. The card compares the
+  current Home Assistant state with the request. If the reported value changes
+  or becomes unavailable, the matching-value message disappears. A match
+  does not establish how the setting affects compressor operation.
+- Recovery errors and a complete-refresh button.
 - Mobile category navigation and desktop category navigation.
 - Device selection when several Mango integrations are configured.
 

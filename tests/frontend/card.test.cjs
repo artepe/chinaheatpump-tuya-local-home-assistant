@@ -149,3 +149,26 @@ test("recovery grace is visibly labelled as last confirmed data", async () => {
     assert.equal(status.classList.contains("online"), true);
   } finally { h.close(); }
 });
+
+test("service completion alone never displays a matching device value", async () => {
+  const h = await create();
+  try {
+    const p = h.card._parameters().find(x => x.key === "14:16");
+    const row = h.card.shadowRoot.querySelector('article[data-key="14:16"]');
+    const result = row.querySelector(".result");
+    h.hass.callService = async () => {};
+    row.querySelector("input").value = "31";
+    await h.card._apply(p);
+    assert.ok(!result.classList.contains("ok"));
+    const report = state => {
+      h.hass.states[p.entity_id] = { ...h.hass.states[p.entity_id], state };
+      h.card._update();
+    };
+    report("31.0");
+    assert.ok(result.classList.contains("ok"));
+    report("32");
+    assert.ok(!result.classList.contains("ok"));
+    report("unavailable");
+    assert.ok(!result.classList.contains("ok"));
+  } finally { h.close(); }
+});

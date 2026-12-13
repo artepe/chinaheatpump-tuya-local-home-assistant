@@ -137,7 +137,7 @@
         });
         if (this._entry === entryId) {
           this._drafts.delete(p.key);
-          this._messages.set(p.key, { kind: "ok", text: "The device confirmed this change." });
+          this._messages.set(p.key, { kind: "completed", requested });
         }
       } catch (error) {
         if (this._entry === entryId) this._messages.set(p.key, { kind: "error", text: error.message || "The change could not be confirmed. Check the current value." });
@@ -278,7 +278,20 @@
         limits.textContent = !ready ? "Waiting for fresh device data" : p.can_control === false ? "Read-only access in Home Assistant" : p.domain === "select" ? "Only mapped choices are labelled; other codes remain raw." : fixed ? `Fixed device bounds: ${state.attributes.min}` : `Device bounds ${state.attributes.min} to ${state.attributes.max} / step ${state.attributes.step}`;
         const apply = article.querySelector(".apply");
         apply.disabled = !this._valid(p, input.value); apply.textContent = this._pending.has(p.key) ? "Checking..." : "Apply";
-        const message = this._messages.get(p.key), result = article.querySelector(".result");
+        const result = article.querySelector(".result");
+        let message = this._messages.get(p.key);
+        if (message?.kind === "completed") {
+          const matches = ready && (p.domain === "number"
+            ? Number(state.state) === Number(message.requested)
+            : state.state === message.requested);
+          if (matches) {
+            message = { kind: "ok", text: "Home Assistant reports the requested value." };
+          } else {
+            message = { kind: "wait", text: ready
+              ? "The reported value differs from the request. Check the latest reading."
+              : "Current value unavailable. Check again after reconnection." };
+          }
+        }
         result.hidden = !message; result.textContent = message?.text || ""; result.className = `result ${message?.kind || ""}`;
       }
     }

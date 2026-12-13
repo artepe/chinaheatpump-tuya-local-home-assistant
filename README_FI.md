@@ -1,92 +1,52 @@
 # Mango Tuya Local
 
-Home Assistant -integraation versio 0.2.1 beta sisaltaa kaikki **770
-parametrireittia**, myos kaikki **46 WorkingFreq-kenttaa**. Yhteys on
-paikallinen, Tuya 3.5. Asetusmuutoksia ei tehda kaynnistyksessa tai
-tavallisessa lukemisessa.
-
-Cool Ctrl Cpst naytetaan vahvistetulla desimaalilla: raaka 1 = 0.1.
-Alarm Sound Set tarjoaa tunnetut Sound On- ja Once 10sec -valinnat.
-Muiden kenttien arvot ovat raaka-arvoja, kunnes yksikot, desimaalit ja
-valintakoodit on varmistettu. Kaikkien kenttien kirjoitusoikeutta ei ole
-vielakaan osoitettu; laite ratkaisee, hyvaksytaanko muutos.
-
-## Dashboard
-
-**Mango Control** ilmestyy sivupalkkiin integraation paivityksen ja HA:n
-uudelleenkaynnistyksen jalkeen. Paivita myos selaimen sivu. Kaikki 770
-parametria ovat 17 kategoriassa, ja jokaisen alla on lyhyt englanninkielinen
-selitys. WorkingFreq:ssa on omat lammitys- ja jaahdytystaulukoiden suodattimet.
-Haku toimii kaikkien kategorioiden yli.
-
-Arvo lahetetaan vasta oman kentan **Apply**-painikkeesta. Nimen perusteella
-paatellyt selitykset on merkitty Inferred; tuntematon toiminto on Unverified.
-Lisaosia tai kasin arvattuja entiteettitunnuksia ei tarvita.
-
-[Dashboardin ohje ja esikatselu](docs/DASHBOARD.md).
+Home Assistant -integraatio lukee lämpöpumpun tietoja paikallisesti Tuya 3.5 -yhteydellä. Se sisältää 770 parametria 17 ryhmässä. Näistä 46 kuuluu WorkingFreq-taulukoihin. Käynnistys ja tavallinen lukeminen eivät muuta pumpun asetuksia.
 
 ## Asennus
 
-HACS: lisaa tama repo omaksi **Integration**-repoksi, lataa integraatio ja
-kaynnista Home Assistant uudestaan. Manuaalisesti kopioi
-`custom_components/mango_tuya_local` HA:n `custom_components`-kansioon.
+Lisää tämä GitHub-repositorio HACSissa omaksi **Integration**-tyypin lähteeksi, lataa integraatio ja käynnistä Home Assistant uudelleen. Voit myös kopioida kansion `custom_components/mango_tuya_local` Home Assistantin `custom_components`-kansioon.
 
-Nykyisen Pi:n tutkimusistunnon voi kayttaa tunnusten tuontiin. Aja
-ladatun repon kansiosta samoissa Terminal & SSH -olosuhteissa kuin kokeet:
+Valitse **Asetukset → Laitteet ja palvelut → Lisää integraatio → Mango Tuya Local**. Anna pumpun IP-osoite, Tuya-laitetunnus ja paikallinen avain. Voit päivittää yhteystiedot myöhemmin määrittämällä integraation uudelleen.
+
+### Tunnusten tuonti aiemmasta Pi-istunnosta
+
+Jos käytät aiempaa tutkimusistuntoa, aja seuraavat komennot ladatun repositorion kansiossa samassa Terminal & SSH -ympäristössä. Korvaa esimerkkiosoite pumpun osoitteella. Tarkista asennuksen tulos ennen uudelleenkäynnistystä.
 
 ```bash
 python3 tools/install_local.py
-/tmp/mango-tuya/bin/python tools/import_pi_session.py --host 192.168.10.174
+/tmp/mango-tuya/bin/python tools/import_pi_session.py --host 192.0.2.10
 ha core restart
 ```
 
-Lisaa sitten **Asetukset > Laitteet ja palvelut > Lisaa integraatio >
-Mango Tuya Local**. Valitse **Kayta Pi:n istunnosta tuotuja tunnuksia**.
-Tunnuksia ei tulosteta, eika niita ole GitHubissa. Onnistunut lisays
-poistaa valiaikaisen paikallisen tunnustiedoston.
+Valitse lisäyksessä **Käytä Pi-istunnosta tuotuja tunnuksia**. Integraatio poistaa väliaikaisen tunnustiedoston onnistuneen lisäyksen jälkeen. Pidä tunnukset ja omat varmuuskopiot poissa GitHubista.
 
-Vaihtoehtoinen manuaalinen lisays kysyy pumpun IP:n, device ID:n ja
-local keyn. Yhteyden voi paivittaa integraation uudelleenmaarityksessa.
+## Mango Control
 
-## Kaytto
+Avaa sivupalkista **Mango Control**. Päivityksen jälkeen lataa sivu uudelleen. Haku kattaa kaikki ryhmät. WorkingFreq-ryhmässä voit suodattaa lämmityksen ja jäähdytyksen taulukoita.
 
-Integraatio luo 769 numerokenttaa, yhden valintakentan, kolme anturia
-ja paivityspainikkeen. Yhteensa 774 entiteettia. SYS Para 2:n 34 bak-rivia
-eivat kuulu saatokenttiin.
+Integraatio luo 769 numerokenttää, yhden valintakentän, kolme anturia ja päivityspainikkeen eli 774 entiteettiä. SYS Para 2 -ryhmän 34 bak-riviä jäävät pois. Ensimmäinen luku tapahtuu taustalla. Kenttä on poissa käytöstä, kunnes sen koko ryhmä on luettu.
 
-Ensimmainen koko parametriluku tapahtuu taustalla. Kentta on
-unavailable, kunnes sen kokonainen oikean osion vastaus on saatu.
-Hae laitesivulta esimerkiksi WorkingFreq tai SYS Para.
+- **Inferred** tarkoittaa nimen perusteella pääteltyä toimintoa.
+- **Unverified** tarkoittaa, että toiminto on vielä selvittämättä.
+- **Verified options** koskee vain varmennettuja valintakoodeja. Alarm Sound Set -kentässä tunnetaan Sound On ja Once 10sec.
+- Cool Ctrl Cpst näyttää raaka-arvon 1 muodossa 0,1. Muut numerokentät näyttävät raaka-arvon. Samankaltainen nimi tai tunniste ei yksin vahvista skaalausta.
 
-Jokaisen kirjoituksen edella osio luetaan uudestaan. ID, paikka ja
-laitteen tuoreet raakarajat tarkistetaan. Uusi arvo vahvistetaan erillisella
-lukupyynnolla. Jos vahvistus puuttuu, alkuarvoa yritetaan palauttaa.
-Jos palautusta ei voida vahvistaa, virhe kertoo kentan ja alkuarvon.
-Kiintea raja, esimerkiksi 3..3, ei salli muiden arvojen kirjoittamista.
+Power Mode -kentän 0x036C valintakoodeja ei ole vahvistettu. Vanhojen Modbus-komentosarjojen numerot eivät riitä tunnistamaan tämän kentän Auto-, Standard- tai Powerful-valintaa.
 
-Normaali lukuvalli on 30 sekuntia, ja osioita luetaan vuorotellen.
-Muutos paivittaa oman osionsa heti. **Refresh all parameters** kaynnistaa
-koko parametrikartan uuden lukemisen. Valitse pidempi lukuvalli asetuksista
-tarvittaessa. Ala muuta samaa kenttaa samaan aikaan toisesta sovelluksesta.
+## Lukeminen ja yhteyskatkot
 
-Tama on versio 0.2.1 beta. Parametriprotokolla on testattu valituilla oikean
-laitteen kentilla. Home Assistant -osa on testattu HA 2026.10.1:ssa
-simuloidulla yhteydella; taman paivityksen toimivuus oikeassa HA:ssa on viela
-varmistettava. Kopioitava asennusohjelma sailyttaa aiemman komponentin ennen
-paivitysta, eika kaynnista HA:ta itsestaan uudestaan.
+Oletusväli on 30 sekuntia. Voit valita 15–300 sekuntia. Jokaisella kierroksella luetaan tila ja yksi parametriryhmä. **Refresh all parameters** pyytää koko kartan päivitystä. Tarkista yksittäisen kentän vastaanottoaika attribuutista `data_received_at`.
 
-Tarkemmat tiedot ja vahvistuksen rajat: [README.md](README.md).
+Tilakysely odottaa varsinaista vastausta kuittauksen jälkeen kolme sekuntia. Epäonnistunut kysely uusitaan kerran uudella yhteydellä. Lyhyen katkon aikana **Reconnecting / last confirmed values** tarkoittaa, että näytöllä ovat viimeksi vahvistetut arvot. Ne säilyvät enintään `min(120, lukuväli × 3 + 10)` sekuntia. Pidemmässä katkossa vanhentuneet tiedot merkitään tilaan `unavailable`. Epäonnistunut ryhmä luetaan uudelleen seuraavalla kierroksella.
 
-## Yhteyskorjaus 0.2.1
+## Kirjoitukset ja takaisinluku
 
-Tilakysely odottaa varsinaista dataa kuittauksen jalkeen ja kayttaa kolmen
-sekunnin vastausaikaa. Epaonnistunut kysely yritetaan kerran uudella yhteydella.
-Lyhyessa katkossa viimeiset vahvistetut arvot sailyvat enintaan
-`min(120, lukuvalli * 3 + 10)` sekuntia viimeisesta yhteydesta.
-Dashboard kertoo Reconnecting / last confirmed values. Pitka katkos ja
-vanhentuneet lampotilat naytetaan edelleen unavailable-tilassa.
-Epaonnistunutta parametriryhmaa yritetaan uudelleen seuraavalla lukukierroksella.
+Kirjoittaminen on oletuksena pois käytöstä. Asetus löytyy kohdasta **Asetukset → Laitteet ja palvelut → Mango Tuya Local → Määritä → Salli parametrien kirjoittaminen**. Kun lupa on päällä, myös Home Assistantin automaatiot voivat kutsua numerokenttien ja valintojen toimintoja. Tarkista automaatiot ja ota varmuuskopio ennen luvan antamista.
 
-## Kirjoitusoikeus
+Mango Control lähettää muutoksen vasta kentän **Apply**-painikkeesta. Integraatio lukee ensin ryhmän uudelleen ja tarkistaa tunnisteen, paikan sekä laitteen ilmoittamat rajat. Kiinteä väli 3–3 ei salli muutosta. Rajat eivät takaa turvallisuutta. Jos arvo on jo pyydetty, uutta kirjoitusta ei tarvita.
 
-Parametrien kirjoitukset ovat oletuksena pois kaytosta, mutta mittaukset ja luku toimivat. Avaa Home Assistantissa **Asetukset → Laitteet ja palvelut → Mango Tuya Local → Maarita**, kytke **Salli asetusarvojen kirjoitukset** paalle ja tallenna. Kirjoitus tapahtuu vain erillisella kayttajakomennolla, ja aiemmat rajat, kuittaus ja palautusyritys sailyvat. Asetuksen voi kytkea takaisin pois samasta paikasta. Ohjaimesta riippuen kaikkia 770 parametria ei ole varmennettu turvallisiksi muutoksille. Ota laitteesta asetusten varmuuskopio ennen testaamista.
+Kirjoituksen jälkeen integraatio lukee arvon uudelleen. Näkymä kertoo, vastaako Home Assistantin näyttämä arvo pyyntöä. Takaisinluku ei vahvista parametrin vaikutusta. Älä muokkaa samaa kenttää toisesta sovelluksesta samanaikaisesti.
+
+Jos vahvistus epäonnistuu, integraatio yrittää palauttaa alkuarvon. Virhe kertoo parametrin ja alkuperäisen raaka-arvon, jos palautusta ei voida vahvistaa. Sähkö- tai yhteyskatko voi estää palautuksen. Tarkista todellinen arvo yhteyden palauduttua.
+
+[Paneelin ohje](docs/DASHBOARD.md) · [Parametrit](docs/PARAMETERS.md) · [Modulointitutkimus](docs/MODULATION_RESEARCH.md) · [Tekniset tiedot](README.md)

@@ -95,7 +95,7 @@ HELP = {
     "Heat Set Temp": "Heating temperature target. The displayed unit and scale have not yet been verified.",
     "DHW Set Temp": "Domestic hot-water temperature target. The displayed unit and scale are unverified.",
     "Auto Set Temp": "Temperature target used by automatic operation. The switching strategy is unverified.",
-    "Power Mode": "Selects a power or performance mode. The device's numeric choices are not yet mapped.",
+    "Power Mode": "Power mode (0x036C). Auto, Standard and Powerful codes are unverified. Do not copy Modbus mode numbers.",
     "Mode Silent": "Configures silent operation, which can restrict operating speed. The choice codes are unverified.",
     "Duty Fun En": "Configures the scheduled-operation function. The enable codes have not yet been mapped.",
     "Duty Set HT.": "Heating target associated with scheduled operation. Its scale is unverified.",
@@ -113,7 +113,7 @@ HELP = {
     "Defr_C.E.P": "Manufacturer defrost setting named C.E.P. Its exact function has not been verified.",
     "Unit Number": "Number-of-units setting for a multi-unit installation. The configuration format is unverified.",
     "All Comp Diff": "Shared compressor-control difference setting. The reference signal and scale are unverified.",
-    "Egy Ctrl Period": "Update-period setting for energy/load control. Its timer scale is unverified.",
+    "Egy Ctrl Period": "Possible load-control interval. The unit is unknown. Speed requests can change faster than this raw value suggests.",
     "Sterilization": "Configures the hot-water sterilization function. The enable or mode codes are unverified.",
     "COOL_CURVE": "Selects or configures cooling-curve control. The curve codes are not yet mapped.",
     "HEAT_CURVE": "Selects or configures heating-curve control. The curve codes are not yet mapped.",
@@ -122,7 +122,7 @@ HELP = {
     "Four-way Valve": "Configures the reversing valve. Output polarity and choice codes are unverified.",
     "Mac Model": "Manufacturer model configuration. The numeric model codes are unverified.",
     "Remote Type": "Selects the remote-controller or external-control type. The choice codes are unverified.",
-    "Control Cyc.": "System control update-period setting. The timer unit is unverified.",
+    "Control Cyc.": "System control cycle. The 0-4 range may encode choices. No time unit or code mapping is confirmed.",
     "Shutdown Rem": "Configures remembered state after shutdown. The exact restart behaviour is unverified.",
     "Auto.Startup": "Configures automatic startup. The trigger and numeric choice codes are unverified.",
     "DHW Diff": "Domestic-hot-water control temperature difference, usually associated with restart hysteresis.",
@@ -386,7 +386,22 @@ def describe(row):
             "confidence": "verified_options",
             "family": "",
         }
-    if name in HELP:
+    if group == 0 and name == "Control Mode":
+        text = "User control mode (0x0367). The captured profile fixes the raw value at 3. Its meaning is unknown."
+    elif group == 1 and name == "Control Mode":
+        text = "System control mode (0x03A0). Neither sensor selection nor speed reduction at target is confirmed."
+    elif group == 1 and name in {"H.Eng Load D", "H.Eng Unload D"}:
+        confidence = "unverified"
+        direction = "increasing" if name == "H.Eng Load D" else "reducing"
+        text = (
+            f"Possible threshold for {direction} heating output. Metadata matches Cool Ctrl Cpst, "
+            "but the input signal, unit and decimal scale remain unknown."
+        )
+    elif group == 2 and name == "SpeedDownDly":
+        text = "Possible delay before reducing compressor speed. The trigger and time unit are unknown."
+    elif group == 2 and name == "RpsStrongAdjust":
+        text = "Possible speed adjustment in Strong mode. The calculation and link to Power Mode codes are unknown."
+    elif name in HELP:
         text = HELP[name]
     elif group == 14:
         match = re.fullmatch(r"(Cl|Ht)(Up|Dn)Env(-?\d+)(?:In(.+))?", name)

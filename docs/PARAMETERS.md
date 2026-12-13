@@ -8,12 +8,12 @@ Temperature targets, operating choices, schedules and user preferences.
 
 | Parameter | English explanation | Confidence |
 |---|---|---|
-| Control Mode | Selects the controller's operating strategy. The numeric mode codes are not yet mapped. | label inferred |
+| Control Mode | User control mode (0x0367). The captured profile fixes the raw value at 3. Its meaning is unknown. | label inferred |
 | Cool Set Temp | Cooling temperature target. The displayed unit and scale have not yet been verified. | label inferred |
 | Heat Set Temp | Heating temperature target. The displayed unit and scale have not yet been verified. | label inferred |
 | DHW Set Temp | Domestic hot-water temperature target. The displayed unit and scale are unverified. | label inferred |
 | Auto Set Temp | Temperature target used by automatic operation. The switching strategy is unverified. | label inferred |
-| Power Mode | Selects a power or performance mode. The device's numeric choices are not yet mapped. | label inferred |
+| Power Mode | Power mode (0x036C). Auto, Standard and Powerful codes are unverified. Do not copy Modbus mode numbers. | label inferred |
 | Mode Silent | Configures silent operation, which can restrict operating speed. The choice codes are unverified. | label inferred |
 | Silent Bgn Hour | Sets the start hour for silent operation. | label inferred |
 | Silent Bgn Min | Sets the start minute for silent operation. | label inferred |
@@ -48,7 +48,7 @@ Temperature targets, operating choices, schedules and user preferences.
 | 06#Unit | Assignment/configuration of unit 06 in a multi-unit system. The choice codes are unverified. | label inferred |
 | 07#Unit | Assignment/configuration of unit 07 in a multi-unit system. The choice codes are unverified. | label inferred |
 | All Comp Diff | Shared compressor-control difference setting. The reference signal and scale are unverified. | label inferred |
-| Egy Ctrl Period | Update-period setting for energy/load control. Its timer scale is unverified. | label inferred |
+| Egy Ctrl Period | Possible load-control interval. The unit is unknown. Speed requests can change faster than this raw value suggests. | label inferred |
 | Steri. On Day | Sets the scheduled sterilization day. The weekday encoding is unverified. | label inferred |
 | Steri. On Hour | Sets the start hour for sterilization. | label inferred |
 | Steri. On Min | Sets the start minute for sterilization. | label inferred |
@@ -68,11 +68,11 @@ System identity, operating limits, control compensation and communication settin
 | Four-way Valve | Configures the reversing valve. Output polarity and choice codes are unverified. | label inferred |
 | Mac Model | Manufacturer model configuration. The numeric model codes are unverified. | label inferred |
 | Remote Type | Selects the remote-controller or external-control type. The choice codes are unverified. | label inferred |
-| Control Cyc. | System control update-period setting. The timer unit is unverified. | label inferred |
+| Control Cyc. | System control cycle. The 0-4 range may encode choices. No time unit or code mapping is confirmed. | label inferred |
 | Shutdown Rem | Configures remembered state after shutdown. The exact restart behaviour is unverified. | label inferred |
 | Auto.Startup | Configures automatic startup. The trigger and numeric choice codes are unverified. | label inferred |
 | DHW Diff | Domestic-hot-water control temperature difference, usually associated with restart hysteresis. | label inferred |
-| Control Mode | Selects the controller's operating strategy. The numeric mode codes are not yet mapped. | label inferred |
+| Control Mode | System control mode (0x03A0). Neither sensor selection nor speed reduction at target is confirmed. | label inferred |
 | Cool Ctrl Cpst | Cooling-control compensation setting. Raw 1 is confirmed to display as 0.1; the compensation algorithm is unverified. | label inferred |
 | FourV.OpenDly | Reversing-valve opening delay. The timer unit and switching sequence are unverified. | label inferred |
 | FourV.OffDly | Reversing-valve shutdown delay. The timer unit and switching sequence are unverified. | label inferred |
@@ -93,8 +93,8 @@ System identity, operating limits, control compensation and communication settin
 | DO7_Selfdef | Input/output assignment for DO7_Selfdef. The numeric signal or function choices are unverified. | label inferred |
 | DO1_Selfdef | Input/output assignment for DO1_Selfdef. The numeric signal or function choices are unverified. | label inferred |
 | RemoteOnoff | Configures external on/off control. The input polarity and choice codes are unverified. | label inferred |
-| H.Eng Load D | Manufacturer setting H.Eng Load D in system configuration. Its exact function has not yet been verified. | unverified |
-| H.Eng Unload D | Manufacturer setting H.Eng Unload D in system configuration. Its exact function has not yet been verified. | unverified |
+| H.Eng Load D | Possible threshold for increasing heating output. Metadata matches Cool Ctrl Cpst, but the input signal, unit and decimal scale remain unknown. | unverified |
+| H.Eng Unload D | Possible threshold for reducing heating output. Metadata matches Cool Ctrl Cpst, but the input signal, unit and decimal scale remain unknown. | unverified |
 | Trans Use | Configures the manufacturer function named Trans Use. Its exact purpose is unverified. | label inferred |
 | Forbid LP ENV | Ambient criterion associated with low-pressure inhibition. Its exact protection logic is unverified. | label inferred |
 | AntiIceHeatEnv | Ambient-temperature criterion associated with anti-ice heating. | label inferred |
@@ -157,8 +157,8 @@ Compressor speed limits, response settings, startup and oil-return parameters.
 | Freq.Blockage.T | Manufacturer setting Freq.Blockage.T in compressor. Its exact function has not yet been verified. | unverified |
 | Exh Up Limit | Manufacturer setting Exh Up Limit in compressor. Its exact function has not yet been verified. | unverified |
 | Reoil RSP | Compressor speed setting during oil-return operation. The speed scale is unverified. | label inferred |
-| SpeedDownDly | Delay associated with SpeedDownDly. The timer unit and exact switching condition are unverified. | label inferred |
-| RpsStrongAdjust | Adjustment factor for the speed mode named RpsStrongAdjust. The scale and exact mode behaviour are unverified. | label inferred |
+| SpeedDownDly | Possible delay before reducing compressor speed. The trigger and time unit are unknown. | label inferred |
+| RpsStrongAdjust | Possible speed adjustment in Strong mode. The calculation and link to Power Mode codes are unknown. | label inferred |
 | SilentFreqMax | Maximum compressor-frequency setting in silent operation. The speed scale is unverified. | label inferred |
 | AvoidFreqRange | Width of compressor frequency-avoidance bands. The frequency scale is unverified. | label inferred |
 | AvoidFreq1 | Compressor frequency-avoidance point 1. The frequency scale is unverified. | label inferred |
