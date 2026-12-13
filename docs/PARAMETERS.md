@@ -890,3 +890,9 @@ Solar-loop, thermostat and additional heating operating-limit settings.
 | Thermostat Sw | External thermostat switch configuration. The input polarity and choice codes are unverified. | label inferred |
 | Thermostat Mode | External thermostat operating-mode configuration. The numeric choices are unverified. | label inferred |
 | Pump Pv Flow Cpst | Photovoltaic-related water-pump flow compensation. The adjustment scale is unverified. | label inferred |
+
+## Evidence and service boundaries
+
+The [770-route register](../research/parameter_registry.json) joins profile and description by group and slot. The source key is group:slot. Regenerate with `python3 research/build_registry.py`. Null means unknown. VERIFIED applies only to the scoped fact, DOCUMENTED requires matching documentation, INFERRED denotes label interpretation and UNKNOWN lacks a reliable mapping. The 712 inferred descriptions, 57 unresolved descriptions and one verified option set do not establish controller algorithms. Cool Ctrl Cpst separately has a verified divisor of 10. A write acknowledgement does not verify physical effect. Raw bounds are metadata. No compressor adjustments are approved by this reference.
+
+See [metadata](PARAMETER_TAG_MAPPING.md) and [modulation research](MODULATION_RESEARCH.md).

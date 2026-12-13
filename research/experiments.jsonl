@@ -1,0 +1,1 @@
+{"id":"period-observation-01","type":"retrospective","hypothesis":"Observed request intervals shorten with the period setting","before_raw":60,"after_raw":45,"median_seconds":[30.6,30.25],"intervals":[79,22],"result":"inconclusive","confounders":["sampling","load","single cycle"],"research_write":false}
